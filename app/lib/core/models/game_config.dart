@@ -25,5 +25,3 @@ class GameConfig {
         features: Features.defaults(),
       );
 }
-
-
