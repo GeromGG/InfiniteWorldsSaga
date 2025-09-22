@@ -10,7 +10,7 @@
 
 ### Хранение и безопасность
 - [ ] Локальная БД: Isar/Hive (SaveSlot, TurnState, EventLog, NPCMemory, PromptPack)
-- [ ] flutter_secure_storage для API ключей
+- [x] flutter_secure_storage для API ключей
 - [ ] Облачный синк (Supabase/Firebase) по saveId/turn
 - [ ] Экспорт/импорт сейвов
 

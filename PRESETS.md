@@ -1,10 +1,10 @@
 ## Пресеты миров и зависимости
 
 ### Пресеты
-- [ ] Книга: почти всё off, socialSim=summary, death=story_fail
-- [ ] Приключение: combat=turn_based, inventory=light, dice=hidden, economy=stable
-- [ ] Выживание: survival on, injuries, economy=realistic, dice=visible
-- [ ] Хард-сим: всё on, economy=crisis, socialSim=detailed, globalSim=active
+- [x] Книга: почти всё off, socialSim=summary, death=story_fail
+- [x] Приключение: combat=turn_based, inventory=light, dice=hidden, economy=stable
+- [x] Выживание: survival on, injuries, economy=realistic, dice=visible
+- [x] Хард-сим: всё on, economy=crisis, socialSim=detailed, globalSim=active
 - [ ] Нарратив+: combat off, attributes off, factions on, travel=abstract
 
 ### Проверки совместимости

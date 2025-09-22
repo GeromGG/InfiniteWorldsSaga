@@ -16,6 +16,7 @@
 - [ ] Структура запроса: mode, gameConfig, character, memory, lastTurns, clientSignals, features
 - [ ] Структура ответа: <story> + <state_json>
 - [ ] Политика forbiddenKeys/mustOmitWhenDisabled
+ - [ ] Поддержка мультиязычности (language из настроек)
 
 ### Качество и стоимость
 - [ ] Контекстные слои (резюме, факты, текущая сцена)
