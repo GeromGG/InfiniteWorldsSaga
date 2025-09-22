@@ -11,6 +11,7 @@
 - Промпты/форматы: [PROMPTS.md](PROMPTS.md)
 - JSON-схемы/хранение: [DATA_SCHEMAS.md](DATA_SCHEMAS.md)
 - Пресеты миров: [PRESETS.md](PRESETS.md)
+- Обзор проекта: [docs/PROJECT_OVERVIEW.md](docs/PROJECT_OVERVIEW.md)
 
 ### Возможности (план)
 - Ввод API-ключей OpenAI/OpenRouter пользователем (secure storage)
