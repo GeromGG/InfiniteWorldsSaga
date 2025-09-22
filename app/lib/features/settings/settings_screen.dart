@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:infinite_worlds_saga/core/services/secure_storage_service.dart';
+import 'package:infinite_worlds_saga/core/services/settings_storage_service.dart';
 
 class SettingsScreen extends StatefulWidget {
   const SettingsScreen({super.key});
@@ -12,30 +13,37 @@ class _SettingsScreenState extends State<SettingsScreen> {
   final _formKey = GlobalKey<FormState>();
   final _openAiController = TextEditingController();
   final _openRouterController = TextEditingController();
-  final _storage = SecureStorageService();
+  final _secure = SecureStorageService();
+  final _settings = SettingsStorageService();
   bool _loading = true;
   bool _saving = false;
+  ThemeMode _themeMode = ThemeMode.system;
+  String _language = 'ru';
 
   @override
   void initState() {
     super.initState();
-    _loadKeys();
+    _load();
   }
 
-  Future<void> _loadKeys() async {
-    final openai = await _storage.readKey(SecureStorageService.keyOpenAI) ?? '';
-    final openrouter = await _storage.readKey(SecureStorageService.keyOpenRouter) ?? '';
+  Future<void> _load() async {
+    final openai = await _secure.readKey(SecureStorageService.keyOpenAI) ?? '';
+    final openrouter = await _secure.readKey(SecureStorageService.keyOpenRouter) ?? '';
+    final theme = await _settings.loadThemeMode();
+    final lang = await _settings.loadLanguageCode();
     if (!mounted) return;
     setState(() {
       _openAiController.text = openai;
       _openRouterController.text = openrouter;
+      _themeMode = theme;
+      _language = lang;
       _loading = false;
     });
   }
 
   String? _validateKey(String? value) {
     final v = value?.trim() ?? '';
-    if (v.isEmpty) return null; // ключ необязателен
+    if (v.isEmpty) return null;
     if (v.length < 10) return 'Слишком короткий ключ';
     return null;
   }
@@ -47,15 +55,17 @@ class _SettingsScreenState extends State<SettingsScreen> {
       final openai = _openAiController.text.trim();
       final openrouter = _openRouterController.text.trim();
       if (openai.isEmpty) {
-        await _storage.deleteKey(SecureStorageService.keyOpenAI);
+        await _secure.deleteKey(SecureStorageService.keyOpenAI);
       } else {
-        await _storage.saveKey(SecureStorageService.keyOpenAI, openai);
+        await _secure.saveKey(SecureStorageService.keyOpenAI, openai);
       }
       if (openrouter.isEmpty) {
-        await _storage.deleteKey(SecureStorageService.keyOpenRouter);
+        await _secure.deleteKey(SecureStorageService.keyOpenRouter);
       } else {
-        await _storage.saveKey(SecureStorageService.keyOpenRouter, openrouter);
+        await _secure.saveKey(SecureStorageService.keyOpenRouter, openrouter);
       }
+      await _settings.saveThemeMode(_themeMode);
+      await _settings.saveLanguageCode(_language);
       if (!mounted) return;
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Сохранено')),
@@ -85,9 +95,10 @@ class _SettingsScreenState extends State<SettingsScreen> {
         padding: const EdgeInsets.all(16),
         child: Form(
           key: _formKey,
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.stretch,
+          child: ListView(
             children: [
+              const Text('API ключи', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
               TextFormField(
                 controller: _openAiController,
                 decoration: const InputDecoration(
@@ -111,15 +122,34 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 enableSuggestions: false,
                 autocorrect: false,
               ),
-              const Spacer(),
-              ElevatedButton.icon(
+              const Divider(height: 32),
+              const Text('Оформление', style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              const SizedBox(height: 8),
+              DropdownButtonFormField<ThemeMode>(
+                value: _themeMode,
+                decoration: const InputDecoration(labelText: 'Тема'),
+                items: const [
+                  DropdownMenuItem(value: ThemeMode.system, child: Text('Системная')),
+                  DropdownMenuItem(value: ThemeMode.light, child: Text('Светлая')),
+                  DropdownMenuItem(value: ThemeMode.dark, child: Text('Тёмная')),
+                ],
+                onChanged: (v) => setState(() => _themeMode = v ?? ThemeMode.system),
+              ),
+              const SizedBox(height: 12),
+              DropdownButtonFormField<String>(
+                value: _language,
+                decoration: const InputDecoration(labelText: 'Язык (будет i18n)'),
+                items: const [
+                  DropdownMenuItem(value: 'ru', child: Text('Русский')),
+                  DropdownMenuItem(value: 'en', child: Text('English')),
+                ],
+                onChanged: (v) => setState(() => _language = v ?? 'ru'),
+              ),
+              const SizedBox(height: 24),
+              FilledButton.icon(
                 onPressed: _saving ? null : _save,
                 icon: _saving
-                    ? const SizedBox(
-                        width: 16,
-                        height: 16,
-                        child: CircularProgressIndicator(strokeWidth: 2),
-                      )
+                    ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                     : const Icon(Icons.save),
                 label: const Text('Сохранить'),
               ),
