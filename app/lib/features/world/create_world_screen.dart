@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:infinite_worlds_saga/core/models/features.dart';
 import 'package:infinite_worlds_saga/core/models/game_config.dart';
+import 'package:infinite_worlds_saga/core/services/config_storage_service.dart';
 
 class CreateWorldScreen extends StatefulWidget {
   const CreateWorldScreen({super.key});
@@ -14,6 +15,7 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
   String _genre = 'fantasy';
   String _style = 'heroic';
   String _magic = 'mid';
+  final _storage = ConfigStorageService();
 
   @override
   void initState() {
@@ -148,7 +150,7 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
     });
   }
 
-  void _create() {
+  Future<void> _create() async {
     final config = GameConfig(
       genre: _genre,
       style: _style,
@@ -156,6 +158,8 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
       language: 'ru-RU',
       features: _features,
     );
+    await _storage.save(config);
+    if (!mounted) return;
     Navigator.of(context).pop(config);
   }
 

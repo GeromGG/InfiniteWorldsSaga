@@ -53,6 +53,118 @@ class Features {
         socialSim: 'summary',
         globalSim: 'rare',
       );
+
+  Features copyWith({
+    bool? combatEnabled,
+    String? combatMode,
+    String? inventoryMode,
+    bool? attributesEnabled,
+    String? diceVisibility,
+    String? economyMode,
+    bool? craftingEnabled,
+    bool? survivalEnabled,
+    String? deathModel,
+    bool? factionsEnabled,
+    String? moralityMode,
+    bool? stealthEnabled,
+    String? travelMode,
+    String? socialSim,
+    String? globalSim,
+  }) {
+    return Features(
+      combatEnabled: combatEnabled ?? this.combatEnabled,
+      combatMode: combatMode ?? this.combatMode,
+      inventoryMode: inventoryMode ?? this.inventoryMode,
+      attributesEnabled: attributesEnabled ?? this.attributesEnabled,
+      diceVisibility: diceVisibility ?? this.diceVisibility,
+      economyMode: economyMode ?? this.economyMode,
+      craftingEnabled: craftingEnabled ?? this.craftingEnabled,
+      survivalEnabled: survivalEnabled ?? this.survivalEnabled,
+      deathModel: deathModel ?? this.deathModel,
+      factionsEnabled: factionsEnabled ?? this.factionsEnabled,
+      moralityMode: moralityMode ?? this.moralityMode,
+      stealthEnabled: stealthEnabled ?? this.stealthEnabled,
+      travelMode: travelMode ?? this.travelMode,
+      socialSim: socialSim ?? this.socialSim,
+      globalSim: globalSim ?? this.globalSim,
+    );
+  }
+
+  Map<String, Object> toMap() => {
+        'combatEnabled': combatEnabled,
+        'combatMode': combatMode,
+        'inventoryMode': inventoryMode,
+        'attributesEnabled': attributesEnabled,
+        'diceVisibility': diceVisibility,
+        'economyMode': economyMode,
+        'craftingEnabled': craftingEnabled,
+        'survivalEnabled': survivalEnabled,
+        'deathModel': deathModel,
+        'factionsEnabled': factionsEnabled,
+        'moralityMode': moralityMode,
+        'stealthEnabled': stealthEnabled,
+        'travelMode': travelMode,
+        'socialSim': socialSim,
+        'globalSim': globalSim,
+      };
+
+  factory Features.fromMap(Map<String, Object?> map) {
+    return Features(
+      combatEnabled: (map['combatEnabled'] as bool?) ?? true,
+      combatMode: (map['combatMode'] as String?) ?? 'turn_based',
+      inventoryMode: (map['inventoryMode'] as String?) ?? 'light',
+      attributesEnabled: (map['attributesEnabled'] as bool?) ?? true,
+      diceVisibility: (map['diceVisibility'] as String?) ?? 'hidden',
+      economyMode: (map['economyMode'] as String?) ?? 'stable',
+      craftingEnabled: (map['craftingEnabled'] as bool?) ?? false,
+      survivalEnabled: (map['survivalEnabled'] as bool?) ?? false,
+      deathModel: (map['deathModel'] as String?) ?? 'injuries',
+      factionsEnabled: (map['factionsEnabled'] as bool?) ?? true,
+      moralityMode: (map['moralityMode'] as String?) ?? 'off',
+      stealthEnabled: (map['stealthEnabled'] as bool?) ?? true,
+      travelMode: (map['travelMode'] as String?) ?? 'abstract',
+      socialSim: (map['socialSim'] as String?) ?? 'summary',
+      globalSim: (map['globalSim'] as String?) ?? 'rare',
+    );
+  }
+
+  @override
+  bool operator ==(Object other) {
+    if (identical(this, other)) return true;
+    return other is Features &&
+        other.combatEnabled == combatEnabled &&
+        other.combatMode == combatMode &&
+        other.inventoryMode == inventoryMode &&
+        other.attributesEnabled == attributesEnabled &&
+        other.diceVisibility == diceVisibility &&
+        other.economyMode == economyMode &&
+        other.craftingEnabled == craftingEnabled &&
+        other.survivalEnabled == survivalEnabled &&
+        other.deathModel == deathModel &&
+        other.factionsEnabled == factionsEnabled &&
+        other.moralityMode == moralityMode &&
+        other.stealthEnabled == stealthEnabled &&
+        other.travelMode == travelMode &&
+        other.socialSim == socialSim &&
+        other.globalSim == globalSim;
+  }
+
+  @override
+  int get hashCode => Object.hash(
+        combatEnabled,
+        combatMode,
+        inventoryMode,
+        attributesEnabled,
+        diceVisibility,
+        economyMode,
+        craftingEnabled,
+        survivalEnabled,
+        deathModel,
+        factionsEnabled,
+        moralityMode,
+        stealthEnabled,
+        travelMode,
+        socialSim,
+        globalSim,
+      );
 }
-
-
