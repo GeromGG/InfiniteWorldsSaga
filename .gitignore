@@ -1,0 +1,75 @@
+# Flutter / Dart
+.dart_tool/
+.packages
+pubspec.lock
+
+# Flutter plugins metadata
+.flutter-plugins
+.flutter-plugins-dependencies
+
+# Build outputs
+build/
+**/build/
+
+# Android
+android/.gradle/
+android/.idea/
+android/local.properties
+android/**/captures/
+android/**/release/
+android/**/debug/
+android/app/*.iml
+
+# iOS / macOS
+ios/Pods/
+ios/.generated/
+ios/Flutter/Generated.xcconfig
+ios/Flutter/flutter_export_environment.sh
+ios/Runner/GeneratedPluginRegistrant.*
+macos/Pods/
+macos/Flutter/GeneratedPluginRegistrant.swift
+**/*.xcworkspace/
+**/*.xcuserdatad/
+**/*.xcuserstate
+**/*.pbxuser
+**/*.mode1v3
+**/*.mode2v3
+
+# Windows
+windows/**/GeneratedFiles/
+windows/**/x64/
+windows/**/x86/
+windows/flutter/ephemeral/
+
+# Linux
+linux/flutter/ephemeral/
+
+# Web
+web/.dart_tool/
+
+# IDE / Editors
+.vscode/
+.idea/
+*.iml
+
+# Logs / Temp
+*.log
+logs/
+temp/
+tmp/
+
+# Coverage
+coverage/
+
+# Secrets
+.env
+.env.*
+*.keystore
+*.jks
+**/google-services.json
+**/GoogleService-Info.plist
+
+# OS junk
+.DS_Store
+Thumbs.db
+
