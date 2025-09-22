@@ -73,3 +73,9 @@ coverage/
 .DS_Store
 Thumbs.db
 
+# Dotfiles: ignore all by default, allow only selected
+.*
+!.gitignore
+!.gitattributes
+!.editorconfig
+!.github/
