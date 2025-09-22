@@ -18,7 +18,11 @@
 - `chore:` инфраструктура/сборка/инструменты
 - `refactor:`, `perf:`, `test:`, `ci:`
 
-Пример: `feat(features): добавить тумблеры survival и morality`
+Рекомендуется краткий императив без точки (≤ 72 символов).
+
+Примеры:
+- `feat(features): добавить тумблеры survival и morality`
+- `feat(features): add survival and morality toggles`
 
 ### Код-стайл и форматирование
 - Используйте настройки из `.editorconfig`.
