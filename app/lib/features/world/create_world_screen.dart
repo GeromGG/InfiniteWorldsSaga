@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:infinite_worlds_saga/core/models/features.dart';
 import 'package:infinite_worlds_saga/core/models/game_config.dart';
 import 'package:infinite_worlds_saga/core/services/config_storage_service.dart';
+import 'package:infinite_worlds_saga/l10n/app_localizations.dart';
 
 class CreateWorldScreen extends StatefulWidget {
   const CreateWorldScreen({super.key});
@@ -109,18 +110,24 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
   void _toggleBool(String field, bool value) {
     setState(() {
       _features = Features(
-        combatEnabled: field == 'combatEnabled' ? value : _features.combatEnabled,
+        combatEnabled:
+            field == 'combatEnabled' ? value : _features.combatEnabled,
         combatMode: _features.combatMode,
         inventoryMode: _features.inventoryMode,
-        attributesEnabled: field == 'attributesEnabled' ? value : _features.attributesEnabled,
+        attributesEnabled:
+            field == 'attributesEnabled' ? value : _features.attributesEnabled,
         diceVisibility: _features.diceVisibility,
         economyMode: _features.economyMode,
-        craftingEnabled: field == 'craftingEnabled' ? value : _features.craftingEnabled,
-        survivalEnabled: field == 'survivalEnabled' ? value : _features.survivalEnabled,
+        craftingEnabled:
+            field == 'craftingEnabled' ? value : _features.craftingEnabled,
+        survivalEnabled:
+            field == 'survivalEnabled' ? value : _features.survivalEnabled,
         deathModel: _features.deathModel,
-        factionsEnabled: field == 'factionsEnabled' ? value : _features.factionsEnabled,
+        factionsEnabled:
+            field == 'factionsEnabled' ? value : _features.factionsEnabled,
         moralityMode: _features.moralityMode,
-        stealthEnabled: field == 'stealthEnabled' ? value : _features.stealthEnabled,
+        stealthEnabled:
+            field == 'stealthEnabled' ? value : _features.stealthEnabled,
         travelMode: _features.travelMode,
         socialSim: _features.socialSim,
         globalSim: _features.globalSim,
@@ -133,9 +140,11 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
       _features = Features(
         combatEnabled: _features.combatEnabled,
         combatMode: field == 'combatMode' ? value : _features.combatMode,
-        inventoryMode: field == 'inventoryMode' ? value : _features.inventoryMode,
+        inventoryMode:
+            field == 'inventoryMode' ? value : _features.inventoryMode,
         attributesEnabled: _features.attributesEnabled,
-        diceVisibility: field == 'diceVisibility' ? value : _features.diceVisibility,
+        diceVisibility:
+            field == 'diceVisibility' ? value : _features.diceVisibility,
         economyMode: field == 'economyMode' ? value : _features.economyMode,
         craftingEnabled: _features.craftingEnabled,
         survivalEnabled: _features.survivalEnabled,
@@ -165,35 +174,69 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context);
+    final title = l10n?.worldTitle ?? 'Create World';
+    final presetBook = l10n?.worldPresetBook ?? 'Book';
+    final presetAdventure = l10n?.worldPresetAdventure ?? 'Adventure';
+    final presetSurvival = l10n?.worldPresetSurvival ?? 'Survival';
+    final presetHardSim = l10n?.worldPresetHardSim ?? 'Hard-sim';
+    final labelGenre = l10n?.worldGenre ?? 'Genre';
+    final labelStyle = l10n?.worldStyle ?? 'Style';
+    final labelMagic = l10n?.worldMagic ?? 'Magic/Tech';
+    final labelCombat = l10n?.worldCombat ?? 'Combat';
+    final labelCombatMode = l10n?.worldCombatMode ?? 'Combat mode';
+    final labelInventory = l10n?.worldInventory ?? 'Inventory';
+    final labelAttributes = l10n?.worldAttributes ?? 'Attributes/Skills';
+    final labelDice = l10n?.worldDice ?? 'Dice';
+    final labelEconomy = l10n?.worldEconomy ?? 'Economy';
+    final labelCrafting = l10n?.worldCrafting ?? 'Crafting/Repair';
+    final labelSurvival = l10n?.worldSurvival ?? 'Survival';
+    final labelDeath = l10n?.worldDeath ?? 'Death';
+    final labelFactions = l10n?.worldFactions ?? 'Factions';
+    final labelMorality = l10n?.worldMorality ?? 'Morality/Law';
+    final labelStealth = l10n?.worldStealth ?? 'Stealth';
+    final labelTravel = l10n?.worldTravel ?? 'Travel/Map';
+    final labelSocialSim = l10n?.worldSocialSim ?? 'Social simulation';
+    final labelGlobalSim = l10n?.worldGlobalSim ?? 'Global events';
+    final labelCreate = l10n?.worldCreate ?? 'Create world';
     return Scaffold(
-      appBar: AppBar(title: const Text('Создание мира')),
+      appBar: AppBar(title: Text(title)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Wrap(
             spacing: 8,
             children: [
-              OutlinedButton(onPressed: () => _applyPreset('book'), child: const Text('Книга')),
-              OutlinedButton(onPressed: () => _applyPreset('adventure'), child: const Text('Приключение')),
-              OutlinedButton(onPressed: () => _applyPreset('survival'), child: const Text('Выживание')),
-              OutlinedButton(onPressed: () => _applyPreset('hard_sim'), child: const Text('Хард-сим')),
+              OutlinedButton(
+                  onPressed: () => _applyPreset('book'),
+                  child: Text(presetBook)),
+              OutlinedButton(
+                  onPressed: () => _applyPreset('adventure'),
+                  child: Text(presetAdventure)),
+              OutlinedButton(
+                  onPressed: () => _applyPreset('survival'),
+                  child: Text(presetSurvival)),
+              OutlinedButton(
+                  onPressed: () => _applyPreset('hard_sim'),
+                  child: Text(presetHardSim)),
             ],
           ),
           const SizedBox(height: 16),
           DropdownButtonFormField<String>(
             value: _genre,
-            decoration: const InputDecoration(labelText: 'Жанр'),
+            decoration: InputDecoration(labelText: labelGenre),
             items: const [
               DropdownMenuItem(value: 'fantasy', child: Text('Фэнтези')),
               DropdownMenuItem(value: 'cyberpunk', child: Text('Киберпанк')),
-              DropdownMenuItem(value: 'sci-fi', child: Text('Научная фантастика')),
+              DropdownMenuItem(
+                  value: 'sci-fi', child: Text('Научная фантастика')),
             ],
             onChanged: (v) => setState(() => _genre = v ?? 'fantasy'),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             value: _style,
-            decoration: const InputDecoration(labelText: 'Стиль'),
+            decoration: InputDecoration(labelText: labelStyle),
             items: const [
               DropdownMenuItem(value: 'heroic', child: Text('Героический')),
               DropdownMenuItem(value: 'grimdark', child: Text('Гримдарк')),
@@ -203,7 +246,7 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             value: _magic,
-            decoration: const InputDecoration(labelText: 'Магия/Технологии'),
+            decoration: InputDecoration(labelText: labelMagic),
             items: const [
               DropdownMenuItem(value: 'none', child: Text('Нет')),
               DropdownMenuItem(value: 'low', child: Text('Низкий')),
@@ -214,24 +257,26 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           ),
           const Divider(height: 32),
           SwitchListTile(
-            title: const Text('Боёвка'),
+            title: Text(labelCombat),
             value: _features.combatEnabled,
             onChanged: (v) => _toggleBool('combatEnabled', v),
           ),
           if (_features.combatEnabled)
             DropdownButtonFormField<String>(
               value: _features.combatMode,
-              decoration: const InputDecoration(labelText: 'Режим боя'),
+              decoration: InputDecoration(labelText: labelCombatMode),
               items: const [
                 DropdownMenuItem(value: 'turn_based', child: Text('Пошаговый')),
-                DropdownMenuItem(value: 'real_time_lite', child: Text('Облегчённый реал-тайм')),
+                DropdownMenuItem(
+                    value: 'real_time_lite',
+                    child: Text('Облегчённый реал-тайм')),
               ],
               onChanged: (v) => _setEnum('combatMode', v ?? 'turn_based'),
             ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             value: _features.inventoryMode,
-            decoration: const InputDecoration(labelText: 'Инвентарь'),
+            decoration: InputDecoration(labelText: labelInventory),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'light', child: Text('Лёгкий')),
@@ -241,14 +286,14 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           ),
           const SizedBox(height: 12),
           SwitchListTile(
-            title: const Text('Атрибуты/скиллы'),
+            title: Text(labelAttributes),
             value: _features.attributesEnabled,
             onChanged: (v) => _toggleBool('attributesEnabled', v),
           ),
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             value: _features.diceVisibility,
-            decoration: const InputDecoration(labelText: 'Броски/Кубики'),
+            decoration: InputDecoration(labelText: labelDice),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'hidden', child: Text('Скрытые')),
@@ -259,7 +304,7 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           const SizedBox(height: 12),
           DropdownButtonFormField<String>(
             value: _features.economyMode,
-            decoration: const InputDecoration(labelText: 'Экономика'),
+            decoration: InputDecoration(labelText: labelEconomy),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'stable', child: Text('Стабильная')),
@@ -270,33 +315,35 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           ),
           const SizedBox(height: 12),
           SwitchListTile(
-            title: const Text('Крафт/ремонт'),
+            title: Text(labelCrafting),
             value: _features.craftingEnabled,
             onChanged: (v) => _toggleBool('craftingEnabled', v),
           ),
           SwitchListTile(
-            title: const Text('Выживание (сон/еда/вода)'),
+            title: Text(labelSurvival),
             value: _features.survivalEnabled,
             onChanged: (v) => _toggleBool('survivalEnabled', v),
           ),
           DropdownButtonFormField<String>(
             value: _features.deathModel,
-            decoration: const InputDecoration(labelText: 'Смерть'),
+            decoration: InputDecoration(labelText: labelDeath),
             items: const [
-              DropdownMenuItem(value: 'story_fail', child: Text('Провал сцены')),
+              DropdownMenuItem(
+                  value: 'story_fail', child: Text('Провал сцены')),
               DropdownMenuItem(value: 'injuries', child: Text('Травмы')),
-              DropdownMenuItem(value: 'permadeath', child: Text('Перманентная')),
+              DropdownMenuItem(
+                  value: 'permadeath', child: Text('Перманентная')),
             ],
             onChanged: (v) => _setEnum('deathModel', v ?? 'injuries'),
           ),
           SwitchListTile(
-            title: const Text('Фракции/репутация'),
+            title: Text(labelFactions),
             value: _features.factionsEnabled,
             onChanged: (v) => _toggleBool('factionsEnabled', v),
           ),
           DropdownButtonFormField<String>(
             value: _features.moralityMode,
-            decoration: const InputDecoration(labelText: 'Мораль/закон'),
+            decoration: InputDecoration(labelText: labelMorality),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'soft', child: Text('Мягкая')),
@@ -305,13 +352,13 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
             onChanged: (v) => _setEnum('moralityMode', v ?? 'off'),
           ),
           SwitchListTile(
-            title: const Text('Стелс'),
+            title: Text(labelStealth),
             value: _features.stealthEnabled,
             onChanged: (v) => _toggleBool('stealthEnabled', v),
           ),
           DropdownButtonFormField<String>(
             value: _features.travelMode,
-            decoration: const InputDecoration(labelText: 'Путешествия/карта'),
+            decoration: InputDecoration(labelText: labelTravel),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'abstract', child: Text('Абстрактные')),
@@ -321,7 +368,7 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           ),
           DropdownButtonFormField<String>(
             value: _features.socialSim,
-            decoration: const InputDecoration(labelText: 'Социальная симуляция'),
+            decoration: InputDecoration(labelText: labelSocialSim),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'summary', child: Text('Сводка')),
@@ -331,11 +378,12 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           ),
           DropdownButtonFormField<String>(
             value: _features.globalSim,
-            decoration: const InputDecoration(labelText: 'Глобальные события'),
+            decoration: InputDecoration(labelText: labelGlobalSim),
             items: const [
               DropdownMenuItem(value: 'off', child: Text('Выкл')),
               DropdownMenuItem(value: 'rare', child: Text('Редкие')),
-              DropdownMenuItem(value: 'active', child: Text('Активная симуляция')),
+              DropdownMenuItem(
+                  value: 'active', child: Text('Активная симуляция')),
             ],
             onChanged: (v) => _setEnum('globalSim', v ?? 'rare'),
           ),
@@ -343,7 +391,7 @@ class _CreateWorldScreenState extends State<CreateWorldScreen> {
           FilledButton.icon(
             onPressed: _create,
             icon: const Icon(Icons.check),
-            label: const Text('Создать мир'),
+            label: Text(labelCreate),
           ),
         ],
       ),
