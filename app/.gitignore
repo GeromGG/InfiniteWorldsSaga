@@ -1,0 +1,7 @@
+.dart_tool/
+.packages
+build/
+pubspec.lock
+coverage/
+**/flutter_export_environment.sh
+
