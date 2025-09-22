@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'features/settings/settings_screen.dart';
 
 void main() {
   runApp(const InfiniteWorldsApp());
@@ -15,9 +16,7 @@ class InfiniteWorldsApp extends StatelessWidget {
         colorScheme: ColorScheme.fromSeed(seedColor: Colors.indigo),
         useMaterial3: true,
       ),
-      home: const Scaffold(
-        body: Center(child: Text('InfiniteWorldsSaga')),
-      ),
+      home: const SettingsScreen(),
     );
   }
 }
